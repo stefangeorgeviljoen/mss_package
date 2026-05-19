@@ -1,39 +1,24 @@
-<!--
-This README describes the package. If you publish this package to pub.dev,
-this README's contents appear on the landing page for your package.
+# mss_package
 
-For information about how to write a good package README, see the guide for
-[writing package pages](https://dart.dev/tools/pub/writing-package-pages).
+Reusable Flutter package for the Mago multi-screen share receiver and client UI.
 
-For general information about developing packages, see the Dart guide for
-[creating packages](https://dart.dev/guides/libraries/create-packages)
-and the Flutter guide for
-[developing packages and plugins](https://flutter.dev/to/develop-packages).
--->
-
-TODO: Put a short description of the package here that helps potential users
-know whether this package might be useful for them.
-
-## Features
-
-TODO: List what your package can do. Maybe include images, gifs, or videos.
-
-## Getting started
-
-TODO: List prerequisites and provide or point to information on how to
-start using the package.
+This package intentionally excludes the server endpoint implementations from the
+source app. Host applications must provide compatible token and moderation
+endpoints and pass the token endpoint with `--dart-define=TOKEN_ENDPOINT=...`.
 
 ## Usage
 
-TODO: Include short and useful examples for package users. Add longer examples
-to `/example` folder.
-
-```dart
-const like = 'sample';
+```yaml
+dependencies:
+  mss_package:
+    path: ../mss_package
 ```
 
-## Additional information
+```dart
+import 'package:mss_package/mss_package.dart';
 
-TODO: Tell users more about the package: where to find more information, how to
-contribute to the package, how to file issues, what response they can expect
-from the package authors, and more.
+void main() => runMultiScreenShareApp();
+```
+
+The package includes reusable pages, widgets, models, and the HTTP client needed
+to talk to your own endpoint implementation.
